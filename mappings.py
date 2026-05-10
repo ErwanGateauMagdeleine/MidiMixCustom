@@ -15,7 +15,6 @@ def create_mappings(control_surface):
         right_button='right_button')
 
     mappings['Mixer'] = dict(
-        pan_controls='pan_controls',
         mute_buttons='mute_buttons',
         solo_buttons='solo_buttons',
         track_select_buttons='rec_arm_buttons',

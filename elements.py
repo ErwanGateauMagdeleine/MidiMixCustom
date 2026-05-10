@@ -8,7 +8,6 @@ logger = logging.getLogger(__name__)
 # note that the SEND ALL button on the midimix sends midi note #62
 ENCODER_CCS = [(16, 20, 24, 28, 46, 50, 54, 58),
                (17, 21, 25, 29, 47, 51, 55, 59)]
-PAN_CONTROL_CCS = [(18, 22, 26, 30, 48, 52, 56, 60)]
 VOLUME_CONTROL_CCS = [(19, 23, 27, 31, 49, 53, 57, 61)]
 MASTER_VOLUME_CC = 62
 
@@ -36,9 +35,6 @@ class Elements(ElementsBase):
                                 msg_type=MIDI_CC_TYPE)
         self.add_submatrix((self.encoders), 'send_a_controls', rows=(0, 1))
         self.add_submatrix((self.encoders), 'send_b_controls', rows=(1, 2))
-        self.add_encoder_matrix(PAN_CONTROL_CCS,
-                                'pan_controls',
-                                msg_type=MIDI_CC_TYPE)
         self.add_button_matrix(MUTE_BUTTON_NOTES,
                                'mute_buttons',
                                msg_type=MIDI_NOTE_TYPE)
