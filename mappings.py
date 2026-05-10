@@ -22,12 +22,6 @@ def create_mappings(control_surface):
         volume_controls='volume_controls',
         master_track_volume_control='master_volume_control')
 
-    mappings['Encoder_Modes'] = dict(
-        send=dict(component='Mixer',
-                  send_a_controls='send_a_controls',
-                  send_b_controls='send_b_controls'),
-        device=dict(component='Device', parameter_controls='encoders'))
-
     mappings['Main_Modes'] = dict(
         shift_button='shift_button',
 
@@ -41,11 +35,7 @@ def create_mappings(control_surface):
             modes=[
                 dict(component='Session'),
                 dict(component='Session_Navigation'),
-                dict(component='Mixer'),
-                dict(component='Encoder_Modes',
-                     send_button='left_button',
-                     device_button='right_button',
-                     priority=HIGH_PRIORITY)],
+                dict(component='Mixer')],
             behaviour=(MomentaryBehaviour())))
 
     return mappings
